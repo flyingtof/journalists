@@ -1,0 +1,19 @@
+<mat-form-field class="full-width" appearance="outline" [formGroup]="parentFormGroup">
+  <mat-label>
+    <mat-icon>campaign</mat-icon>
+    Média
+  </mat-label>
+  <input type="text" matInput
+         #mediaInput
+         [matAutocomplete]="mediaAutoComplete"
+         [required]="required"
+         [formControlName]="controlNameInParentForm"
+         (input)="filter()"
+         (focus)="filter()"/>
+  <mat-autocomplete requireSelection #mediaAutoComplete="matAutocomplete"
+                    [displayWith]="displayFn">
+    @for (media of filteredMediaThumbnails; track media) {
+      <mat-option [value]="media">{{ media.name }}</mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>

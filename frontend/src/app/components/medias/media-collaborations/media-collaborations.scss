@@ -1,0 +1,27 @@
+.table-container {
+  margin: 24px;
+}
+.title {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.title span {
+  font-weight: bold;
+}
+.sections-list {
+  padding-left: 16px;
+  margin: 0;
+}
+.loading, .error {
+  margin-bottom: 16px;
+}
+.media-table {
+  width: 100%;
+  margin-bottom: 24px;
+}
+.email {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

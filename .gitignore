@@ -1,0 +1,8 @@
+/backend/src/main/resources/static/
+**/build
+.idea
+.DS_Store
+**/node_modules
+**/dist
+.gradle
+.vscode

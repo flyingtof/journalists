@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changesets/create-media.yaml
+  - include:
+      file: db/changelog/changesets/create-person.yaml
+  - include:
+      file: db/changelog/changesets/create-contact.yaml

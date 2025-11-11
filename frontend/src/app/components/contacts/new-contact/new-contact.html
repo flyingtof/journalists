@@ -1,0 +1,21 @@
+<form [formGroup]="contactForm" (ngSubmit)="submit()" class="new-contact-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nom</mat-label>
+    <input matInput formControlName="name" required>
+    <mat-error *ngIf="contactForm.get('name')?.hasError('required')">
+      Le nom est requis
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email">
+    <mat-error *ngIf="contactForm.get('email')?.hasError('email')">
+      Format d'email invalide
+    </mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid">
+    Créer le contact
+  </button>
+</form>

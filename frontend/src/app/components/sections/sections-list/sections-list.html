@@ -1,0 +1,28 @@
+<div class="mat-elevation-z8 table-container">
+  <div class="table-controls">
+    <button mat-flat-button [routerLink]="['/sections/add']">
+      <mat-icon>add</mat-icon>
+      Nouvelle rubrique
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="sections()" class="mat-elevation-z1">
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let section"> {{ section.name }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let section">
+        <button mat-raised-button color="primary" [routerLink]="['/sections', section.id, 'edit']" matTooltip="Modifier">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-raised-button color="primary" [routerLink]="['/sections', section.id, 'contacts']" matTooltip="Journalistes">
+          <mat-icon>people</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </table>
+</div>

@@ -1,0 +1,13 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="edit-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nom du média</mat-label>
+    <input matInput formControlName="name" required>
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Type</mat-label>
+    <input matInput formControlName="type" required>
+  </mat-form-field>
+  <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+    {{ isEditMode ? 'Modifier' : 'Créer' }}
+  </button>
+</form>

@@ -1,0 +1,74 @@
+<div class="mat-elevation-z8 table-container">
+  <div class="loading" *ngIf="isLoadingResults">
+    <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+  </div>
+  <div class="error" *ngIf="errorMessage">
+    <mat-icon>error</mat-icon>
+    {{ errorMessage }}
+  </div>
+  <div class="title">{{ contact?.name }}</div>
+  <div class="mat-elevation-z8 table-container">
+    <div *ngIf="!errorMessage && contact">
+      <button mat-raised-button [routerLink]="['/contacts', contact.id, 'collaborations', 'new']">
+        <mat-icon>campaign</mat-icon>
+        <mat-icon>person_add</mat-icon>
+        Associer un nouveau média à {{ contact.name }}
+      </button>
+    </div>
+    <div *ngIf="!errorMessage && dataSource.data?.length === 0">
+      <mat-icon>info</mat-icon>
+      Aucun média associé {{ contact?.name }}.
+    </div>
+    <mat-table #table [dataSource]="dataSource" class="contact-table"
+               *ngIf="!errorMessage && dataSource?.data?.length || 0 > 0">
+      <ng-container matColumnDef="mediaName">
+        <mat-header-cell *matHeaderCellDef>Media</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.mediaName }} ({{ row.mediaType }})</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="sections">
+        <mat-header-cell *matHeaderCellDef>Rubriques</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <ul class="sections-list" *ngIf="row.sections && row.sections.length">
+            <li *ngFor="let section of sortSections(row.sections)">{{ section }}</li>
+          </ul>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <mat-header-cell *matHeaderCellDef>Email</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <div matTooltip="envoyer un email à {{ row.email }}" matTooltipPosition="right">
+            @if (row.email){
+              <a mat-button [href]="'mailto:' + row.email" target="_blank" class="email">
+                <mat-icon>mail</mat-icon>
+                <span>{{ row.email }}</span>
+              </a>
+            }
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <button
+            matTooltip="modifier la collaboration avec {{ row.mediaName }}" matTooltipPosition="above"
+            mat-raised-button [routerLink]="['/contacts', row.contactId, 'collaborations', row.mediaId,'edit']">
+            <mat-icon color="accent">edit</mat-icon>
+          </button>
+          <button
+            matTooltip="supprimer la collaboration avec {{ row.mediaName }}" matTooltipPosition="above"
+            mat-raised-button (click)="openDeleteDialog(row)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+    <a mat-button [routerLink]="['/contacts']">
+      <mat-icon>home</mat-icon>
+      retour à la liste des contacts
+    </a>
+  </div>
+
+</div>

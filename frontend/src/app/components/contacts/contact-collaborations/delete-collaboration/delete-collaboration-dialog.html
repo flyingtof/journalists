@@ -1,0 +1,13 @@
+<mat-dialog-content>
+  <h2 mat-dialog-title>Supprimer la collaboration {{ data.mediaName }} - {{ data.contactName }}?</h2>
+  <ul>
+    @for (section of data.sections; track section){
+      <li>{{section.name}}</li>
+    }
+  </ul>
+  <p>Cette action est irréversible.</p>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="delete()"><mat-icon>delete</mat-icon>Confirmer</button>
+  <button matButton (click)="notifyDeletionCanceled()"><mat-icon>cancel</mat-icon>Annuler</button>
+</mat-dialog-actions>

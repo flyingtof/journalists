@@ -1,0 +1,10 @@
+[versions]
+mapstruct = "1.5.3.Final"
+mockk = "1.13.5"
+libphonenumber = "9.0.13"
+
+[libraries]
+mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
+mapstruct-processor = { module = "org.mapstruct:mapstruct-processor", version.ref = "mapstruct" }
+libphonenumber = { module = "com.googlecode.libphonenumber:libphonenumber", version.ref = "libphonenumber" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }

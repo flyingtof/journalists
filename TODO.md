@@ -1,0 +1,12 @@
+- Ajouter la thématique des médias
+- Les types de médias (presse écrite, radio, TV, web) sont dynamiques
+- Les médias peuvent avoir plusieurs types
+- Les rubriques sont dynamiques
+- Un contact peut avoir un mail personnel et un mail par media.
+
+- rechercher un média par nom
+- rechercher un contact par nom
+- rajouter les adresses postales des médias, des contacts
+- rajouter les numéros de téléphone des médias, des contacts
+- rajouter les réseaux sociaux des médias, des contacts
+- dans la fiche média, lister les contacts associés

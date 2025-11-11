@@ -1,0 +1,18 @@
+<div class="section-journalists-container">
+<!--  <h2>Journalistes de la rubrique : {{ section?.name }}</h2>-->
+  <ng-container *ngIf="journalists$ | async as journalists; else loading">
+    <mat-list *ngIf="journalists.length > 0; else noJournalists">
+      <mat-list-item *ngFor="let journalist of journalists">
+        <mat-icon matListIcon>person</mat-icon>
+        <span>{{ journalist.name }}</span>
+      </mat-list-item>
+    </mat-list>
+    <ng-template #noJournalists>
+      <p>Aucun journaliste rattaché à cette rubrique.</p>
+    </ng-template>
+  </ng-container>
+  <ng-template #loading>
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </ng-template>
+</div>
+

@@ -1,0 +1,10 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="edit-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nom de la rubrique</mat-label>
+    <input matInput formControlName="name" required>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+    {{ isEditMode ? 'Modifier' : 'Créer' }}
+  </button>
+</form>

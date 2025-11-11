@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-contact-table
+      author: flyingtof
+      changes:
+        - createTable:
+            tableName: contact
+            columns:
+              - column:
+                  name: person_id
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: media_id
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: contact
+            columnNames: person_id, media_id
+            constraintName: pk_contact
+        - addForeignKeyConstraint:
+            baseTableName: contact
+            baseColumnNames: person_id
+            constraintName: fk_contact_person
+            referencedTableName: person
+            referencedColumnNames: id
+        - addForeignKeyConstraint:
+            baseTableName: contact
+            baseColumnNames: media_id
+            constraintName: fk_contact_media
+            referencedTableName: media
+            referencedColumnNames: id
